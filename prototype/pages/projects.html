@@ -3,27 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Works — 项目地图</title>
+  <title>Works — Selected Projects</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="subpage">
   <main class="page-shell immersive-page">
     <nav class="page-nav floating-nav" aria-label="页面导航">
-      <a href="../index.html#home">← Home</a>
+      <a href="../index.html#home">Home</a>
       <a href="projects.html">Works</a>
       <a href="about.html">About</a>
       <a href="thoughts.html">Notes</a>
       <a href="contact.html">Contact</a>
     </nav>
     <section class="page-scene works-page">
-      <p class="eyebrow">Works / 项目地图</p>
-      <h1>像素地图上的几个房间</h1>
-      <p class="page-lead">不做一排普通介绍方块。这里先用“地图节点”展示项目入口，之后每个节点可以扩展成真正的 case study 页面。</p>
-      <div class="work-map">
-        <a class="work-node node-big" id="website" href="../index.html#home"><span>▣</span><h2>个人网站原型</h2><p>当前正在做的像素小世界主页。重点是第一眼记忆点、轻交互和独立页面结构。</p><em>HTML / CSS / JS</em></a>
-        <a class="work-node" id="workflow" href="#workflow"><span>◇</span><h2>AI Agent Workflow</h2><p>把模糊目标拆成 worker brief、验收清单和进度记录。</p><em>Orchestration</em></a>
-        <a class="work-node" id="lab" href="#lab"><span>✦</span><h2>Retro Lab</h2><p>收纳像素 UI、互动方式、页面过场等小实验。</p><em>Prototype</em></a>
-        <a class="work-node" id="writing" href="#writing"><span>✎</span><h2>灵感推车</h2><p>产品观察、写作主题和阶段性研究记录。</p><em>Writing</em></a>
+      <p class="eyebrow">Works</p>
+      <h1>Selected Projects</h1>
+      <p class="page-lead">产品原型、AI Agent 工作流、本地应用和校园场景自动化。每个项目都围绕一个真实问题展开：如何把想法变成可运行、可检查、可继续迭代的系统。</p>
+      <div class="case-stack">
+        <article class="case-study node-big" id="website"><span class="case-mark">▣</span><div><h2>Personal Website System</h2><p>一个像素小世界风格的个人作品站。入口、地图、笔记和项目卡带共同组成可探索的浏览路径，展示作品、方法和长期主题。</p><ul><li>方向：像素小世界 + AI 终端氛围</li><li>重点：首屏记忆点、独立页面、轻量交互</li><li>技术：HTML / CSS / Vanilla JS</li></ul></div></article>
+        <article class="case-study" id="ledger"><span class="case-mark">¥</span><div><h2>Ledger App</h2><p>本地优先的记账 App，基于 Expo / React Native / SQLite。功能覆盖收支记录、编辑删除、预算、统计、CSV 导出，并探索语音和截图输入作为更自然的记账入口。</p><ul><li>数据：SQLite 本地存储</li><li>能力：预算进度、月度统计、分类账单</li><li>方向：语音记账与截图识别候选流</li></ul></div></article>
+        <article class="case-study" id="orchestrator"><span class="case-mark">◎</span><div><h2>Hermes Orchestrator</h2><p>一个多智能体工作台实验。Hermes 负责主控与记录，Codex 负责实现，Claude 负责高质量审查与推理，DeepSeek / Reasonix 负责低成本分析和验证。</p><ul><li>组件：Kanban、Dashboard、SQLite task records</li><li>原则：worker 不自验收，Hermes 做最终接受</li><li>边界：审批、高风险操作、人类接管</li></ul></div></article>
+        <article class="case-study" id="wechat"><span class="case-mark">✉</span><div><h2>Campus WeChat Assistant</h2><p>面向校园销售咨询场景的微信小号助手设计。目标是减少漏回、整理重复问题、把重要消息推送到飞书，并为退款、投诉、金额承诺等高风险内容保留人工处理。</p><ul><li>流程：消息分类、模板回复、飞书通知</li><li>分类：卖卡、售后、被子、驾校、刷课、其他</li><li>原则：自动化处理重复问题，不越过业务边界</li></ul></div></article>
+        <article class="case-study" id="community"><span class="case-mark">AI</span><div><h2>Campus AI Community Docs</h2><p>下学期计划推进的校园 AI 交流群和飞书入门文档。内容面向刚开始接触 AI 的同学，覆盖工具使用、提示词、学习场景、风险边界和资料整理。</p><ul><li>内容：AI 工具入门、Prompt 方法、案例整理</li><li>场景：学习、资料整理、编程、办公、社群运营</li><li>边界：隐私保护、人工核验、拒绝违规代写</li></ul></div></article>
       </div>
     </section>
 

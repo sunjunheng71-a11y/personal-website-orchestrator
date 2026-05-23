@@ -15,10 +15,10 @@
       <div class="loading-track" aria-hidden="true">
         <span class="loading-fill"></span>
       </div>
-      <p class="motion-copy">准备完成后进入个人像素工作室</p>
-      <button id="enter-button" class="enter-button" type="button" aria-label="进入个人像素世界">进入 / Enter</button>
+      <p class="motion-copy">加载完成后按钮会出现。按下按钮进入个人像素工作室。</p>
+      <p class="ready-copy">READY · 现在可以进入</p>
+      <button id="enter-button" class="enter-button" type="button" aria-label="进入个人像素世界" disabled>进入 / Enter</button>
     </div>
-    <button class="skip-button" type="button" aria-label="跳过加载画面">跳过 &gt;</button>
   </div>
 
   <nav id="minimap" class="minimap" aria-label="场景地图">
@@ -51,10 +51,11 @@
           <h1>你好，我是 {{ .Name }}</h1>
           <p class="tagline">{{ .HeroLine }}</p>
           <p class="tiny-line">创作者 / 思考者 / 像素收藏者</p>
-          <div class="action-row" aria-label="独立页面入口">
-            <a href="pages/about.html">进入档案</a>
-            <a href="pages/projects.html">查看卡带</a>
-            <a href="pages/thoughts.html">读笔记墙</a>
+          <div class="action-row portal-row" aria-label="独立页面入口">
+            <a class="world-portal" href="pages/projects.html"><span class="portal-icon">▣</span><strong>Works</strong><em>项目卡带架</em></a>
+            <a class="world-portal" href="pages/about.html"><span class="portal-icon">◇</span><strong>About</strong><em>角色档案室</em></a>
+            <a class="world-portal" href="pages/thoughts.html"><span class="portal-icon">✦</span><strong>Notes</strong><em>像素笔记墙</em></a>
+            <a class="world-portal" href="pages/contact.html"><span class="portal-icon">✉</span><strong>Contact</strong><em>信号塔</em></a>
           </div>
         </div>
         <div class="scroll-cue" aria-hidden="true"></div>

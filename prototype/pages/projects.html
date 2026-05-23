@@ -3,43 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — 卡带架</title>
+  <title>Works — 项目地图</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="subpage">
-  <main class="page-shell">
-    <nav class="page-nav" aria-label="页面导航">
-      <a href="../index.html#home">← 返回首页</a>
+  <main class="page-shell immersive-page">
+    <nav class="page-nav floating-nav" aria-label="页面导航">
+      <a href="../index.html#home">← Home</a>
+      <a href="projects.html">Works</a>
       <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="thoughts.html">Thoughts</a>
+      <a href="thoughts.html">Notes</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <section class="page-card page-projects">
-      <p class="eyebrow">Projects / 卡带架</p>
-      <h1>项目陈列</h1>
-      <p>这里先放确认过或可安全占位的项目，不写未做过的产品，也不放未经确认的项目声明。</p>
-      <div class="page-grid three">
-        <article id="website">
-          <h2>个人网站原型</h2>
-          <p>像素小世界个人主页。目标是让访客像走进一个小型像素工作室，而不是看普通简历页。</p>
-          <span class="tech-line">HTML / CSS / Vanilla JS</span>
-        </article>
-        <article id="workflow">
-          <h2>AI Agent Workflow</h2>
-          <p>[占位] 记录如何把需求拆成任务、让不同 AI worker 协作，并由 Hermes 做验收。</p>
-          <span class="tech-line">Orchestration / Notes / Review</span>
-        </article>
-        <article id="lab">
-          <h2>Retro Lab</h2>
-          <p>[占位] 收纳界面实验、学习记录和可替换的小作品。</p>
-          <span class="tech-line">Prototype / Interaction / Pixel UI</span>
-        </article>
-        <article id="writing">
-          <h2>灵感推车</h2>
-          <p>[占位] 写作、产品观察和研究想法的轻量展示位。</p>
-          <span class="tech-line">Writing / Product / Thinking</span>
-        </article>
+    <section class="page-scene works-page">
+      <p class="eyebrow">Works / 项目地图</p>
+      <h1>像素地图上的几个房间</h1>
+      <p class="page-lead">不做一排普通介绍方块。这里先用“地图节点”展示项目入口，之后每个节点可以扩展成真正的 case study 页面。</p>
+      <div class="work-map">
+        <a class="work-node node-big" id="website" href="../index.html#home"><span>▣</span><h2>个人网站原型</h2><p>当前正在做的像素小世界主页。重点是第一眼记忆点、轻交互和独立页面结构。</p><em>HTML / CSS / JS</em></a>
+        <a class="work-node" id="workflow" href="#workflow"><span>◇</span><h2>AI Agent Workflow</h2><p>把模糊目标拆成 worker brief、验收清单和进度记录。</p><em>Orchestration</em></a>
+        <a class="work-node" id="lab" href="#lab"><span>✦</span><h2>Retro Lab</h2><p>收纳像素 UI、互动方式、页面过场等小实验。</p><em>Prototype</em></a>
+        <a class="work-node" id="writing" href="#writing"><span>✎</span><h2>灵感推车</h2><p>产品观察、写作主题和阶段性研究记录。</p><em>Writing</em></a>
       </div>
     </section>
 

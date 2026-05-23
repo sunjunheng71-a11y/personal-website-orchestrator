@@ -3,38 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thoughts — 笔记墙</title>
+  <title>Notes — 笔记墙</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="subpage">
-  <main class="page-shell">
-    <nav class="page-nav" aria-label="页面导航">
-      <a href="../index.html#home">← 返回首页</a>
+  <main class="page-shell immersive-page">
+    <nav class="page-nav floating-nav" aria-label="页面导航">
+      <a href="../index.html#home">← Home</a>
+      <a href="projects.html">Works</a>
       <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="thoughts.html">Thoughts</a>
+      <a href="thoughts.html">Notes</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <section class="page-card page-thoughts">
-      <p class="eyebrow">Thoughts / 笔记墙</p>
-      <h1>想法与记录</h1>
-      <p>这里是文章、笔记和阶段性思考的入口。当前为原型占位，后续替换为真实内容。</p>
-      <div class="page-grid three">
-        <article id="systems">
-          <time datetime="2026-05-23">2026.05</time>
-          <h2>保持小而清晰的系统</h2>
-          <p>[占位] 如何避免工具和流程越来越重。</p>
-        </article>
-        <article id="agents">
-          <time datetime="2026-05-23">2026.05</time>
-          <h2>把智能体当队友</h2>
-          <p>[占位] 多智能体协作中的边界、验收和记录。</p>
-        </article>
-        <article id="memory-ui">
-          <time datetime="2026-05-23">2026.05</time>
-          <h2>有记忆的界面</h2>
-          <p>[占位] 个人网站如何体现长期项目和思考轨迹。</p>
-        </article>
+    <section class="page-scene notes-page">
+      <p class="eyebrow">Notes / 像素笔记墙</p>
+      <h1>贴在墙上的想法，不是三张普通卡片。</h1>
+      <p class="page-lead">当前是占位内容，后续替换成真实文章。形式上更接近 Shushan 那种明确入口：点一张贴纸进入一个内容主题。</p>
+      <div class="sticker-wall">
+        <a class="sticker sticker-a" id="systems" href="#systems"><time>2026.05</time><h2>保持小而清晰的系统</h2><p>工具越多，越需要边界和验收。</p></a>
+        <a class="sticker sticker-b" id="agents" href="#agents"><time>2026.05</time><h2>把智能体当队友</h2><p>不是让一个 AI 全做，而是让角色分工清楚。</p></a>
+        <a class="sticker sticker-c" id="memory-ui" href="#memory-ui"><time>2026.05</time><h2>有记忆的界面</h2><p>网站也可以展示一个人长期在想什么。</p></a>
       </div>
     </section>
 

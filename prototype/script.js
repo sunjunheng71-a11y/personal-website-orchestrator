@@ -9,6 +9,7 @@
   let activeCassette = null;
   let splashTimer = null;
   let splashClosed = false;
+  let splashReady = false;
 
   function setActiveScene(id) {
     sections.forEach((section) => {
@@ -30,8 +31,21 @@
     }
   }
 
+  function markSplashReady() {
+    if (!splash || splashReady) {
+      return;
+    }
+    splashReady = true;
+    splash.classList.add('is-ready');
+    const enterButton = document.getElementById('enter-button');
+    if (enterButton) {
+      enterButton.disabled = false;
+      enterButton.focus();
+    }
+  }
+
   function closeSplash() {
-    if (splashClosed || !splash) {
+    if (splashClosed || !splash || !splashReady) {
       return;
     }
     splashClosed = true;
@@ -44,18 +58,21 @@
     if (event.key === 'F5' || event.key === 'F12' || event.ctrlKey || event.metaKey) {
       return;
     }
-    closeSplash();
+    if (event.key === 'Enter' || event.key === ' ') {
+      closeSplash();
+    }
   }
 
   function initSplash() {
     if (!splash) {
       return;
     }
-    splash.addEventListener('click', closeSplash, { passive: true });
-    window.addEventListener('keydown', handleSplashKey, { passive: true });
-    if (!reduceMotion) {
-      splashTimer = window.setTimeout(closeSplash, 2500);
+    const enterButton = document.getElementById('enter-button');
+    if (enterButton) {
+      enterButton.addEventListener('click', closeSplash, { passive: true });
     }
+    window.addEventListener('keydown', handleSplashKey, { passive: true });
+    splashTimer = window.setTimeout(markSplashReady, reduceMotion ? 350 : 2400);
   }
 
   function initMinimap() {

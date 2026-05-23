@@ -7,28 +7,23 @@
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="subpage">
-  <main class="page-shell">
-    <nav class="page-nav" aria-label="页面导航">
-      <a href="../index.html#home">← 返回首页</a>
+  <main class="page-shell immersive-page">
+    <nav class="page-nav floating-nav" aria-label="页面导航">
+      <a href="../index.html#home">← Home</a>
+      <a href="projects.html">Works</a>
       <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="thoughts.html">Thoughts</a>
+      <a href="thoughts.html">Notes</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <section class="page-card page-contact">
+    <section class="page-scene signal-page">
+      <div class="signal-tower" aria-hidden="true"><span></span><span></span><span></span></div>
       <p class="eyebrow">Contact / 信号塔</p>
-      <h1>给我发信号</h1>
-      <p>{{ .Email }}</p>
-      <p>[占位：这里替换为真实邮箱、GitHub、博客或社交链接。]</p>
-      <div class="page-grid two">
-        <article>
-          <h2>合作 / 交流</h2>
-          <p>如果你也在做 AI Agent、产品原型、知识系统或有趣的小工具，可以从这里联系。</p>
-        </article>
-        <article>
-          <h2>链接占位</h2>
-          <div class="social-row"><a href="#">Git</a><a href="#">Mail</a><a href="#">Blog</a></div>
-        </article>
+      <h1>给这个小世界发一条信号。</h1>
+      <p class="page-lead">{{ .Email }}</p>
+      <div class="contact-dock">
+        <a id="mail" href="#mail"><strong>Mail</strong><span>邮箱占位</span></a>
+        <a id="github" href="#github"><strong>GitHub</strong><span>代码入口</span></a>
+        <a href="thoughts.html"><strong>Blog</strong><span>读笔记墙</span></a>
       </div>
     </section>
 

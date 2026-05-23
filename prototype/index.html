@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>像素世界 - {{ .Name }}</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="splash" class="splash" aria-label="像素世界加载画面">
+    <div class="splash-panel">
+      <div class="splash-avatar pixel-avatar" aria-hidden="true"></div>
+      <p class="splash-kicker">像素世界</p>
+      <h1>{{ .Name }}</h1>
+      <div class="loading-track" aria-hidden="true">
+        <span class="loading-fill"></span>
+      </div>
+      <p class="motion-copy">准备完成后进入个人像素工作室</p>
+      <button id="enter-button" class="enter-button" type="button" aria-label="进入个人像素世界">进入 / Enter</button>
+    </div>
+    <button class="skip-button" type="button" aria-label="跳过加载画面">跳过 &gt;</button>
+  </div>
+
+  <nav id="minimap" class="minimap" aria-label="场景地图">
+    <button class="map-node active" type="button" data-target="home" aria-label="首页" aria-current="true"><span>首</span></button>
+    <button class="map-node" type="button" data-target="about" aria-label="关于我"><span>介</span></button>
+    <button class="map-node" type="button" data-target="projects" aria-label="项目"><span>项</span></button>
+    <button class="map-node" type="button" data-target="thoughts" aria-label="想法"><span>想</span></button>
+    <button class="map-node" type="button" data-target="contact" aria-label="联系我"><span>联</span></button>
+  </nav>
+
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+  <main class="stack-stage" aria-label="像素世界分层滚动场景">
+    <section id="home" class="scene home-scene" data-cursor="home">
+      <div class="room room-studio">
+        <div class="pixel-window" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="pixel-shelf" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="desk">
+          <div class="pixel-screen" aria-hidden="true">
+            <span>像素桌面</span>
+            <span>....</span>
+          </div>
+          <div class="pixel-mug" aria-hidden="true"></div>
+        </div>
+        <div class="hero-copy">
+          <div class="pixel-avatar large" aria-hidden="true"></div>
+          <p class="eyebrow">首页</p>
+          <h1>你好，我是 {{ .Name }}</h1>
+          <p class="tagline">{{ .HeroLine }}</p>
+          <p class="tiny-line">创作者 / 思考者 / 像素收藏者</p>
+          <div class="action-row" aria-label="独立页面入口">
+            <a href="pages/about.html">进入档案</a>
+            <a href="pages/projects.html">查看卡带</a>
+            <a href="pages/thoughts.html">读笔记墙</a>
+          </div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="about" class="scene about-scene" data-cursor="about">
+      <div class="room room-archive">
+        <div class="archive-shelves" aria-hidden="true"></div>
+        <article class="info-panel">
+          <div class="pixel-avatar" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">关于我</p>
+            <h2>角色档案</h2>
+            <p>{{ .Bio }}</p>
+            <p>[占位：简短背景、当前关注方向，以及你喜欢做的工作类型。]</p>
+            <div class="badge-row" aria-label="技能占位">
+              <span>产品</span>
+              <span>智能体</span>
+              <span>写作</span>
+              <span>系统</span>
+              <span>设计</span>
+            </div>
+            <p><a class="inline-page-link" href="pages/about.html">打开独立关于页 &gt;</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="scene projects-scene" data-cursor="projects">
+      <div class="room room-shelf">
+        <div class="section-heading">
+          <p class="eyebrow">项目</p>
+          <h2>卡带架</h2>
+          <p>{{ .ProjectsIntro }}</p>
+        </div>
+        <div class="cassette-grid" aria-label="项目卡带">
+          <article class="cassette" tabindex="0" role="button" aria-pressed="false">
+            <div class="cassette-inner">
+              <div class="cassette-face cassette-front">
+                <span class="cassette-notch"></span>
+                <span class="cassette-label">
+                  <strong>个人网站原型</strong>
+                  <em>像素世界展示页</em>
+                </span>
+                <span class="cassette-reels"><i></i><i></i></span>
+              </div>
+              <div class="cassette-face cassette-back">
+                <strong>个人网站原型</strong>
+                <p>[占位：展示型个人网站，强调视觉气质和轻交互，不包含未确认产品声明。]</p>
+                <span class="tech-line">静态网页 / 视觉原型 / 交互</span>
+                <a href="pages/projects.html">查看项目页</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cassette" tabindex="0" role="button" aria-pressed="false">
+            <div class="cassette-inner">
+              <div class="cassette-face cassette-front">
+                <span class="cassette-notch"></span>
+                <span class="cassette-label">
+                  <strong>工作流草稿</strong>
+                  <em>方法与流程记录</em>
+                </span>
+                <span class="cassette-reels"><i></i><i></i></span>
+              </div>
+              <div class="cassette-face cassette-back">
+                <strong>工作流草稿</strong>
+                <p>[占位：记录做事方法、流程拆解和可复用模板，待补充真实案例。]</p>
+                <span class="tech-line">流程 / 记录 / 复盘</span>
+                <a href="pages/projects.html#workflow">查看项目页</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cassette" tabindex="0" role="button" aria-pressed="false">
+            <div class="cassette-inner">
+              <div class="cassette-face cassette-front">
+                <span class="cassette-notch"></span>
+                <span class="cassette-label">
+                  <strong>复古实验室</strong>
+                  <em>实验陈列架</em>
+                </span>
+                <span class="cassette-reels"><i></i><i></i></span>
+              </div>
+              <div class="cassette-face cassette-back">
+                <strong>复古实验室</strong>
+                <p>[占位：原型、学习记录，或有趣的界面实验。]</p>
+                <span class="tech-line">样式 / 笔记 / 原型</span>
+                <a href="pages/projects.html#lab">查看项目页</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cassette" tabindex="0" role="button" aria-pressed="false">
+            <div class="cassette-inner">
+              <div class="cassette-face cassette-front">
+                <span class="cassette-notch"></span>
+                <span class="cassette-label">
+                  <strong>灵感推车</strong>
+                  <em>写作与产品</em>
+                </span>
+                <span class="cassette-reels"><i></i><i></i></span>
+              </div>
+              <div class="cassette-face cassette-back">
+                <strong>灵感推车</strong>
+                <p>[占位：写作、产品或研究项目的小故事。]</p>
+                <span class="tech-line">策略 / 写作 / 构思</span>
+                <a href="pages/projects.html#writing">查看项目页</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="thoughts" class="scene thoughts-scene" data-cursor="thoughts">
+      <div class="room cork-room">
+        <div class="section-heading">
+          <p class="eyebrow">想法</p>
+          <h2>笔记墙</h2>
+          <p>{{ .ThoughtsIntro }}</p>
+        </div>
+        <div class="note-grid">
+          <article class="note-card">
+            <span class="pin"></span>
+            <time datetime="2026-05-23">2026.05</time>
+            <h3>保持小而清晰的系统</h3>
+            <p>[占位：一句话文章摘要。]</p>
+            <a href="pages/thoughts.html#systems">阅读 &gt;</a>
+          </article>
+          <article class="note-card tilt-right">
+            <span class="pin"></span>
+            <time datetime="2026-05-23">2026.05</time>
+            <h3>把智能体当队友</h3>
+            <p>[占位：一句话文章摘要。]</p>
+            <a href="pages/thoughts.html#agents">阅读 &gt;</a>
+          </article>
+          <article class="note-card tilt-left">
+            <span class="pin"></span>
+            <time datetime="2026-05-23">2026.05</time>
+            <h3>有记忆的界面</h3>
+            <p>[占位：一句话文章摘要。]</p>
+            <a href="pages/thoughts.html#memory-ui">阅读 &gt;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="scene contact-scene" data-cursor="contact">
+      <div class="room outdoor-room">
+        <div class="pixel-cloud cloud-one" aria-hidden="true"></div>
+        <div class="pixel-cloud cloud-two" aria-hidden="true"></div>
+        <div class="mailbox" aria-hidden="true">
+          <span class="mailbox-flag"></span>
+        </div>
+        <div class="contact-copy">
+          <p class="eyebrow">联系我</p>
+          <h2>给我发信号</h2>
+          <p>{{ .Email }}</p>
+          <div class="social-row" aria-label="社交链接">
+            <a href="pages/projects.html" aria-label="项目页面">项目</a>
+            <a href="pages/contact.html" aria-label="联系页面">邮件</a>
+            <a href="pages/thoughts.html" aria-label="想法页面">博客</a>
+            <a href="pages/about.html" aria-label="关于页面">档案</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

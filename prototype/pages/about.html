@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — 像素档案</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="subpage">
+  <main class="page-shell">
+    <nav class="page-nav" aria-label="页面导航">
+      <a href="../index.html#home">← 返回首页</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="thoughts.html">Thoughts</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <section class="page-card page-about">
+      <p class="eyebrow">About / 角色档案</p>
+      <div class="page-hero-row">
+        <div class="pixel-avatar large" aria-hidden="true"></div>
+        <div>
+          <h1>你好，我是 {{ .Name }}</h1>
+          <p>{{ .Bio }}</p>
+          <p>[占位：这里放真实个人简介。方向可以写成：正在用 AI Agent、产品思维和个人知识系统搭建自己的工作流。]</p>
+        </div>
+      </div>
+      <div class="page-grid two">
+        <article>
+          <h2>当前关注</h2>
+          <ul>
+            <li>AI Agent 工作流与多智能体协作</li>
+            <li>个人知识系统与长期记忆</li>
+            <li>轻量但有记忆点的产品原型</li>
+          </ul>
+        </article>
+        <article>
+          <h2>技能标签</h2>
+          <div class="badge-row"><span>产品</span><span>前端</span><span>AI Agent</span><span>写作</span><span>系统设计</span></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

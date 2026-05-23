@@ -138,46 +138,44 @@
   }
 
   function initCursor() {
-    if (reduceMotion || !cursor) {
+    // Use only the native CSS sword cursor. Do not render a second follower element,
+    // otherwise visitors see two swords on screen.
+    if (reduceMotion) {
       return;
     }
-
     document.body.classList.add('pixel-cursor');
-
-    let x = -24;
-    let y = -24;
-    let frame = 0;
-
-    function paintCursor() {
-      frame = 0;
-      cursor.style.setProperty('--cursor-x', x + 'px');
-      cursor.style.setProperty('--cursor-y', y + 'px');
-      cursor.classList.add('visible');
+    if (cursor) {
+      cursor.remove();
     }
+  }
 
-    window.addEventListener('mousemove', (event) => {
-      x = event.clientX - 6;
-      y = event.clientY - 6;
-      if (!frame) {
-        frame = window.requestAnimationFrame(paintCursor);
-      }
-    }, { passive: true });
+  function initRecords() {
+    const records = Array.from(document.querySelectorAll('.record-card'));
+    const nowPlaying = document.getElementById('now-playing');
+    let activeRecord = null;
 
-    document.addEventListener('pointerover', (event) => {
-      if (event.target.closest('button, a, .cassette, .note-card')) {
-        cursor.classList.add('is-active');
-      }
-    }, { passive: true });
-
-    document.addEventListener('pointerout', (event) => {
-      if (event.target.closest('button, a, .cassette, .note-card')) {
-        cursor.classList.remove('is-active');
-      }
-    }, { passive: true });
+    records.forEach((record) => {
+      record.addEventListener('click', () => {
+        if (activeRecord && activeRecord !== record) {
+          activeRecord.classList.remove('is-playing');
+          activeRecord.setAttribute('aria-pressed', 'false');
+        }
+        const shouldPlay = !record.classList.contains('is-playing');
+        record.classList.toggle('is-playing', shouldPlay);
+        record.setAttribute('aria-pressed', shouldPlay ? 'true' : 'false');
+        activeRecord = shouldPlay ? record : null;
+        if (nowPlaying) {
+          nowPlaying.textContent = shouldPlay
+            ? 'Now playing highlight: ' + record.dataset.song
+            : 'Pick a record';
+        }
+      }, { passive: true });
+    });
   }
 
   initSplash();
   initMinimap();
   initCassettes();
   initCursor();
+  initRecords();
 })();

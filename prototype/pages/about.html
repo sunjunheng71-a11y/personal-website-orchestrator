@@ -29,8 +29,22 @@
       <div class="journey-board">
         <article><span class="map-pin">01</span><h2>Agent Workflow</h2><p>用 Hermes 作为主控，把 Codex、Claude、DeepSeek 等 worker 放进清晰流程：规划、执行、审查、记录和审批。</p></article>
         <article><span class="map-pin">02</span><h2>Local-first Tools</h2><p>关注自己能掌控数据的小工具：SQLite、本地文件、CSV 导出、Obsidian 知识库和可迁移的工作流。</p></article>
-        <article><span class="map-pin">03</span><h2>Product Thinking</h2><p>一个工具先解决真实场景，再谈自动化。重复流程可以交给系统，高风险判断仍然留给人。</p></article>
+        <article><span class="map-pin">03</span><h2>Music & Pixel Worlds</h2><p>喜欢有画面感的歌，也喜欢像素游戏式的网页体验。页面里的唱片区会保留这些个人气质。</p></article>
       </div>
+      <section class="record-shelf" aria-label="喜欢的歌">
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">Music</p>
+          <h2>Favorite Records</h2>
+          <p id="now-playing">Pick a record</p>
+        </div>
+        <div class="record-grid">
+          <button class="record-card" type="button" aria-pressed="false" data-song="this is what winter feels like"><span class="vinyl"></span><strong>this is what winter feels like</strong><em>chorus highlight</em></button>
+          <button class="record-card" type="button" aria-pressed="false" data-song="gotta have you"><span class="vinyl"></span><strong>gotta have you</strong><em>chorus highlight</em></button>
+          <button class="record-card" type="button" aria-pressed="false" data-song="run free"><span class="vinyl"></span><strong>run free</strong><em>chorus highlight</em></button>
+          <button class="record-card" type="button" aria-pressed="false" data-song="bleeding"><span class="vinyl"></span><strong>bleeding</strong><em>chorus highlight</em></button>
+        </div>
+        <p class="music-note">当前版本只做唱片交互和高潮段提示。若要真正播放高潮音频，需要你提供本地音频文件和每首歌的起止秒数。</p>
+      </section>
     </section>
 
   </main>

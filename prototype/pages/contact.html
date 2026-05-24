@@ -3,8 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Sun Junheng</title>
+  <title>Contact — sunjulian</title>
+  <meta name="description" content="联系 sunjulian，交流 AI Agent 工作流、产品原型、本地工具、个人网站和校园 AI 应用。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact — sunjulian">
+  <meta property="og:description" content="交流 AI Agent 工作流、产品原型、本地工具、个人网站和校园 AI 应用。">
+  <meta property="og:image" content="../assets/images/contact-creation-hands.png">
+  <link rel="icon" href="../assets/images/avatar-character.png">
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    .signal-room {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 64px);
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      background:
+        linear-gradient(180deg, rgba(255, 241, 214, 0.92) 0%, rgba(213, 183, 124, 0.86) 58%, #c9ab70 100%);
+    }
+
+    .signal-room::before,
+    .signal-room::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .signal-room::before {
+      background: url("../assets/images/contact-creation-hands.png") center top / cover no-repeat;
+      opacity: 0.43;
+    }
+
+    .signal-room::after {
+      z-index: -1;
+      opacity: 0.46;
+      background:
+        radial-gradient(circle at 16px 16px, rgba(22, 33, 62, 0.12) 0 2px, transparent 3px),
+        linear-gradient(90deg, rgba(22, 33, 62, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(22, 33, 62, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 246, 226, 0.18), rgba(255, 246, 226, 0.48) 56%, rgba(255, 246, 226, 0.74));
+      background-size: 32px 32px, 24px 24px, 24px 24px, 100% 100%;
+    }
+
+    .immersive-page {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .floating-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      text-align: center;
+    }
+
+    .contact-content h1 {
+      margin: 6px 0 14px;
+      font-size: clamp(2.4rem, 8vw, 6rem);
+      line-height: 0.92;
+      color: #101322;
+      text-shadow: 4px 4px 0 rgba(255, 246, 226, 0.72);
+    }
+
+    .contact-content .eyebrow {
+      color: #5d2419;
+    }
+
+    .contact-content p.lead {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: #101322;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      text-shadow: 2px 2px 0 rgba(255, 246, 226, 0.74);
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .contact-card {
+      padding: 16px 18px;
+      border: var(--pixel-line);
+      background: rgba(22,33,62,0.94);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.35);
+      color: var(--pixel-light);
+      text-decoration: none;
+      display: block;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .contact-card:hover {
+      background: rgba(83,97,198,0.94);
+      transform: translateY(-4px);
+    }
+
+    .contact-card strong { display: block; margin-bottom: 4px; color: var(--pixel-green); }
+    .contact-card span { font-size: 0.78rem; color: #aeb8ff; }
+
+    @media (max-width: 760px) {
+      .signal-room {
+        place-items: start center;
+        padding: 188px 24px 56px;
+      }
+
+      .signal-room::before {
+        background:
+          url("../assets/images/contact-creation-hands.png") center 22% / 185vw auto no-repeat,
+          url("../assets/images/contact-creation-hands.png") center top / auto 100% no-repeat;
+        opacity: 0.41;
+      }
+
+      .contact-content {
+        width: 100%;
+      }
+
+      .contact-content p.lead {
+        max-width: 100%;
+        padding-inline: 4px;
+        font-size: 0.76rem;
+      }
+
+      .contact-cards {
+        grid-template-columns: 1fr;
+        width: min(300px, calc(100vw - 48px));
+        margin-inline: auto;
+      }
+
+      .contact-card {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
 </head>
 <body class="subpage">
   <main class="page-shell immersive-page">
@@ -12,21 +161,36 @@
       <a href="../index.html#home">Home</a>
       <a href="projects.html">Works</a>
       <a href="about.html">About</a>
-      <a href="thoughts.html">Notes</a>
+      <a href="thoughts.html">Beyond</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <section class="page-scene signal-page">
-      <div class="signal-tower" aria-hidden="true"><span></span><span></span><span></span></div>
-      <p class="eyebrow">Contact</p>
-      <h1>Let’s Talk</h1>
-      <p class="page-lead">欢迎交流 AI Agent 工作流、Vibe Coding、个人工具、React Native 本地应用、Obsidian 知识系统和校园 AI 应用。</p>
-      <div class="contact-dock">
-        <a id="mail" href="#mail"><strong>Email</strong><span>项目交流 / 反馈 / 合作</span></a>
-        <a id="github" href="#github"><strong>GitHub</strong><span>代码与项目记录</span></a>
-        <a href="thoughts.html"><strong>Notes</strong><span>阅读构建笔记</span></a>
-      </div>
-    </section>
 
+    <div class="signal-room">
+      <div class="contact-content">
+        <p class="eyebrow">Contact</p>
+        <h1>Let's Talk</h1>
+        <p class="lead">欢迎交流 AI Agent 工作流、Vibe Coding、本地应用开发、Obsidian 知识系统和校园 AI 应用。</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="mailto:sunjunheng71@gmail.com">
+            <strong>Email</strong>
+            <span>sunjunheng71@gmail.com</span>
+          </a>
+          <a class="contact-card" href="https://github.com/sunjunheng71-a11y" target="_blank" rel="noopener">
+            <strong>GitHub</strong>
+            <span>sunjunheng71-a11y</span>
+          </a>
+          <div class="contact-card" aria-label="微信">
+            <strong>WeChat</strong>
+            <span>熟人/项目交流可私信获取</span>
+          </div>
+          <a class="contact-card" href="thoughts.html">
+            <strong>Notes</strong>
+            <span>阅读构建笔记</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
   </main>
 </body>
 </html>

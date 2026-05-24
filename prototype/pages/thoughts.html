@@ -3,8 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notes — Build Logs</title>
+  <title>Beyond the Screen — sunjulian</title>
+  <meta name="description" content="sunjulian 的屏幕之外：旅行、城市、篮球、健身和真实世界里的观察。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Beyond the Screen — sunjulian">
+  <meta property="og:description" content="旅行、城市、篮球、健身和真实世界里的观察，构成屏幕之外的灵感来源。">
+  <meta property="og:image" content="../assets/images/bg-page-thoughts.png">
+  <link rel="icon" href="../assets/images/avatar-character.png">
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* ── Outdoor pixel scene background ── */
+    .outdoor-scene {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      /* sky → horizon → grass */
+      background:
+        /* pixel clouds layer (radial gradients) */
+        radial-gradient(ellipse 110px 40px at 12% 22%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.9) 60%, transparent 61%),
+        radial-gradient(ellipse 70px 28px  at 8%  18%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.9) 60%, transparent 61%),
+        radial-gradient(ellipse 16px 16px  at 16% 20%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.9) 60%, transparent 61%),
+        radial-gradient(ellipse 90px 32px  at 72% 15%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.85) 60%, transparent 61%),
+        radial-gradient(ellipse 56px 24px  at 68% 12%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.85) 60%, transparent 61%),
+        radial-gradient(ellipse 100px 36px at 88% 28%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.8) 60%, transparent 61%),
+        /* sun */
+        radial-gradient(circle 36px at 88% 12%, #ffd166 0%, #ffd166 80%, transparent 81%),
+        /* sky gradient */
+        linear-gradient(180deg,
+          #5ba3c9 0%,
+          #74b9d6 40%,
+          #9ed4e8 62%,
+          /* horizon haze */
+          #c8e8f0 66%,
+          /* ground */
+          #5a9e3f 67%,
+          #4a8a30 72%,
+          #3d7228 80%,
+          #2d5c1e 100%
+        );
+      padding: clamp(24px,5vw,48px);
+    }
+
+    /* Pixel tree silhouettes left & right */
+    .outdoor-scene::before {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 2%;
+      width: 28px; height: 120px;
+      background: #2d5c1e;
+      box-shadow:
+        0 -50px 0 16px #3d8a28,
+        0 -90px 0 28px #4a9e30,
+        0 -120px 0 20px #3d8a28,
+        /* second tree */
+        60px 0 0 #2d5c1e,
+        60px -40px 0 12px #3d8a28,
+        60px -70px 0 22px #4a9e30,
+        /* right side */
+        calc(96vw - 60px) 0 0 #2d5c1e,
+        calc(96vw - 60px) -50px 0 18px #3d8a28,
+        calc(96vw - 60px) -88px 0 26px #4a9e30,
+        calc(96vw - 60px) -118px 0 18px #3d8a28;
+      z-index: 0;
+    }
+
+    /* Header */
+    .beyond-header {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 28px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+    }
+    .beyond-header h1 {
+      margin: 4px 0 10px;
+      font-size: clamp(2.2rem, 7vw, 5rem);
+      line-height: 0.95;
+      color: #1a1a2e;
+      text-shadow: 3px 3px 0 rgba(255,255,255,0.3);
+    }
+    .beyond-header .eyebrow { color: #1a3a1a; }
+    .beyond-header p {
+      max-width: 560px;
+      color: #1a2e1a;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      background: rgba(255,255,255,0.55);
+      padding: 10px 14px;
+      border: 3px solid rgba(0,0,0,0.18);
+      display: inline-block;
+    }
+
+    /* ── Cork board ── */
+    .cork-board {
+      position: relative;
+      z-index: 2;
+      padding: 24px;
+      border: 8px solid #7a4a1e;
+      background:
+        radial-gradient(circle at 28px 28px, rgba(0,0,0,0.12) 0 3px, transparent 4px),
+        #c8a96e;
+      background-size: 56px 56px, auto;
+      box-shadow: 0 8px 0 #3d2410, inset 0 0 0 4px rgba(255,255,255,0.06);
+      margin-bottom: 32px;
+    }
+
+    /* Photo grid on cork board - scattered layout */
+    .photo-scatter {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-auto-rows: 180px;
+      gap: 16px;
+    }
+
+    .photo-pin {
+      position: relative;
+      overflow: hidden;
+      border: 6px solid #fff;
+      background: #eee;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    /* push pin */
+    .photo-pin::before {
+      content: "";
+      position: absolute;
+      top: -8px; left: 50%;
+      transform: translateX(-50%);
+      width: 14px; height: 14px;
+      background: var(--pixel-accent);
+      border: 2px solid var(--pixel-ink);
+      z-index: 3;
+    }
+    .photo-pin img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .photo-pin:hover {
+      transform: scale(1.06) rotate(0deg) !important;
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.4);
+      z-index: 5;
+    }
+    .photo-pin:hover img { transform: scale(1.04); }
+
+    /* Caption on hover */
+    .photo-pin .pin-cap {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 6px 8px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 0.68rem;
+      transform: translateY(100%);
+      transition: transform 0.2s ease;
+    }
+    .photo-pin:hover .pin-cap { transform: translateY(0); }
+
+    /* Varied sizes */
+    .photo-pin.p2w { grid-column: span 2; }
+    .photo-pin.p2h { grid-row: span 2; }
+    .photo-pin.p2b { grid-column: span 2; grid-row: span 2; }
+
+    /* Slight rotations */
+    .photo-pin:nth-child(1)  { transform: rotate(-2deg); }
+    .photo-pin:nth-child(2)  { transform: rotate(1.5deg); }
+    .photo-pin:nth-child(3)  { transform: rotate(-1deg); }
+    .photo-pin:nth-child(4)  { transform: rotate(2deg); }
+    .photo-pin:nth-child(5)  { transform: rotate(-0.5deg); }
+    .photo-pin:nth-child(6)  { transform: rotate(1deg); }
+    .photo-pin:nth-child(7)  { transform: rotate(-1.8deg); }
+    .photo-pin:nth-child(8)  { transform: rotate(0.8deg); }
+    .photo-pin:nth-child(9)  { transform: rotate(-1.2deg); }
+    .photo-pin:nth-child(10) { transform: rotate(2.2deg); }
+    .photo-pin:nth-child(11) { transform: rotate(-0.7deg); }
+    .photo-pin:nth-child(12) { transform: rotate(1.4deg); }
+    .photo-pin:nth-child(13) { transform: rotate(-1.6deg); }
+    .photo-pin:nth-child(14) { transform: rotate(0.5deg); }
+    .photo-pin:nth-child(15) { transform: rotate(-2.4deg); }
+
+    /* ── Three theme sticky notes ── */
+    .theme-notes {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .sticky {
+      padding: 22px 18px 18px;
+      border: var(--pixel-line);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.28);
+      transition: transform 0.18s ease;
+    }
+    .sticky:hover { transform: translateY(-4px) rotate(0deg) !important; }
+    .sticky-city    { background: #fff3a7; color: var(--pixel-ink); transform: rotate(-1.5deg); }
+    .sticky-travel  { background: #c8f7c5; color: var(--pixel-ink); transform: rotate(0.8deg); }
+    .sticky-body    { background: #ffd1dc; color: var(--pixel-ink); transform: rotate(-0.6deg); }
+    .sticky .sticky-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+      color: #fff;
+      background: var(--pixel-ink);
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+    }
+    .sticky h2 { margin: 0 0 10px; font-size: 1rem; }
+    .sticky p  { margin: 0; font-size: 0.82rem; line-height: 1.6; }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .photo-scatter { grid-template-columns: repeat(3, 1fr); }
+      .theme-notes   { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .photo-scatter { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+      .photo-pin.p2b,.photo-pin.p2w { grid-column: span 2; }
+      .photo-pin.p2h { grid-row: span 1; }
+    }
+  </style>
 </head>
 <body class="subpage">
   <main class="page-shell immersive-page">
@@ -12,22 +230,104 @@
       <a href="../index.html#home">Home</a>
       <a href="projects.html">Works</a>
       <a href="about.html">About</a>
-      <a href="thoughts.html">Notes</a>
+      <a href="thoughts.html">Beyond</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <section class="page-scene notes-page">
-      <p class="eyebrow">Notes</p>
-      <h1>Build Notes</h1>
-      <p class="page-lead">关于 AI Agent、Vibe Coding、界面表达和本地工具的记录。重点不只在结果，也在拆解、失败、边界和复盘。</p>
-      <div class="sticker-wall">
-        <a class="sticker sticker-a" id="systems" href="#systems"><time>2026.05</time><h2>保持小而清晰的系统</h2><p>当工具、任务和灵感越来越多，边界会变得更重要。清晰的系统让每个组件都有明确职责、输入和输出。</p></a>
-        <a class="sticker sticker-b" id="agents" href="#agents"><time>2026.05</time><h2>把智能体当队友</h2><p>AI Agent 更适合被放进明确角色和流程里。与其期待一个模型完成所有事，不如设计清楚分工、验收和交接。</p></a>
-        <a class="sticker sticker-c" id="memory-ui" href="#memory-ui"><time>2026.05</time><h2>有记忆的界面</h2><p>一个网站不只展示结果，也可以展示长期主题。界面、文字和结构共同构成记忆，让访客看到持续推进的方向。</p></a>
-        <a class="sticker sticker-d" id="local-first" href="#local-first"><time>2026.05</time><h2>本地优先的小工具</h2><p>SQLite、CSV、Markdown 和本地文件让数据更容易被理解、迁移和复盘。自动化之前，先保证数据属于自己。</p></a>
-        <a class="sticker sticker-e" id="campus-ai" href="#campus-ai"><time>2026.05</time><h2>校园里的 AI 应用</h2><p>有用的校园 AI 应用应该落在具体问题上：重复咨询、资料整理、学习入门和协作效率。</p></a>
-      </div>
-    </section>
 
+    <div class="outdoor-scene">
+
+      <div class="beyond-header">
+        <p class="eyebrow">Beyond the Screen</p>
+        <h1>屏幕之外</h1>
+        <p>旅行给我新的视角。运动让我保持执行力。<br>城市、建筑和人群，提醒我真正的系统是什么样的。</p>
+      </div>
+
+      <!-- Cork board with photos -->
+      <div class="cork-board">
+        <div class="photo-scatter" aria-label="生活照片墙">
+          <div class="photo-pin p2b">
+            <img src="../assets/images/photos/IMG_2406.JPG" alt="重庆夜景" loading="lazy">
+            <span class="pin-cap">重庆 · 夜景</span>
+          </div>
+          <div class="photo-pin p2w">
+            <img src="../assets/images/photos/IMG_2422.JPG" alt="重庆江景" loading="lazy">
+            <span class="pin-cap">重庆 · 江景</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_2449.JPG" alt="重庆江岸" loading="lazy">
+            <span class="pin-cap">重庆 · 江岸</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_3449.JPG" alt="旅行街角" loading="lazy">
+            <span class="pin-cap">旅行街角</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_3451.JPG" alt="夜晚街巷" loading="lazy">
+            <span class="pin-cap">夜晚街巷</span>
+          </div>
+          <div class="photo-pin p2w">
+            <img src="../assets/images/photos/IMG_0821.JPG" alt="雕塑细节" loading="lazy">
+            <span class="pin-cap">雕塑细节</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_0828.JPG" alt="长城" loading="lazy">
+            <span class="pin-cap">长城</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_0980.JPG" alt="长城" loading="lazy">
+            <span class="pin-cap">长城 · 远眺</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_1032.JPG" alt="鸟巢" loading="lazy">
+            <span class="pin-cap">北京 · 鸟巢</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_1078.JPG" alt="天坛" loading="lazy">
+            <span class="pin-cap">北京 · 天坛</span>
+          </div>
+          <div class="photo-pin p2w">
+            <img src="../assets/images/photos/IMG_1119.JPG" alt="天坛" loading="lazy">
+            <span class="pin-cap">北京 · 天坛</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_0109.JPG" alt="城市建筑" loading="lazy">
+            <span class="pin-cap">城市建筑</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_0162.JPG" alt="书法展陈" loading="lazy">
+            <span class="pin-cap">书法展陈</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/IMG_0263.JPG" alt="城市夜路" loading="lazy">
+            <span class="pin-cap">城市夜路</span>
+          </div>
+          <div class="photo-pin">
+            <img src="../assets/images/photos/img_20260429_002.JPG" alt="花墙街道" loading="lazy">
+            <span class="pin-cap">花墙街道</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three sticky note themes -->
+      <div class="theme-notes">
+        <div class="sticky sticky-city">
+          <span class="sticky-tag">CITY</span>
+          <h2>城市观察</h2>
+          <p>我喜欢看城市在白天和夜晚呈现出的不同状态。灯光、建筑、人流和道路，本质上也是一种复杂系统。重庆的层叠地形、北京的轴线秩序，都让我重新理解"设计"是什么意思。</p>
+        </div>
+        <div class="sticky sticky-travel">
+          <span class="sticky-tag">TRAVEL</span>
+          <h2>旅行切片</h2>
+          <p>旅行让我从熟悉的环境里跳出来，看见不同城市的节奏、审美和秩序。很多时候，新的想法不是坐在原地想出来的——换个地方，思路会变。</p>
+        </div>
+        <div class="sticky sticky-body">
+          <span class="sticky-tag">BODY</span>
+          <h2>篮球与健身</h2>
+          <p>训练、反馈、调整，然后继续——和做项目是一样的逻辑。运动让我保持节奏感，也提醒我：真正的成长靠持续重复，不靠灵感爆发。</p>
+        </div>
+      </div>
+
+    </div>
   </main>
 </body>
 </html>

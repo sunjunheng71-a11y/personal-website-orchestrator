@@ -3,8 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Works — Selected Projects</title>
+  <title>Works — sunjulian</title>
+  <meta name="description" content="sunjulian 的作品页，包含个人网站系统、Ledger App、Hermes Orchestrator、校园助手和 AI 社群文档。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Works — sunjulian">
+  <meta property="og:description" content="用 STAR 结构展示个人网站系统、本地记账 App、多智能体工作台和校园自动化项目。">
+  <meta property="og:image" content="../assets/images/bg-page-works.png">
+  <link rel="icon" href="../assets/images/avatar-character.png">
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* ── Hand-touch mission-board background ── */
+    .works-room {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        url("../assets/images/hands-touch.svg") center 68px / min(1060px, 82vw) auto no-repeat,
+        radial-gradient(ellipse at 50% 180px, rgba(255, 235, 188, 0.18) 0%, rgba(255, 235, 188, 0.08) 30%, transparent 58%),
+        /* coordinate grid */
+        repeating-linear-gradient(90deg, rgba(174,184,255,0.08) 0 2px, transparent 2px 64px),
+        repeating-linear-gradient(0deg,  rgba(174,184,255,0.08) 0 2px, transparent 2px 64px),
+        /* accent glow top-right */
+        radial-gradient(ellipse at 85% 10%, rgba(233,69,96,0.16) 0%, transparent 40%),
+        radial-gradient(ellipse at 10% 80%, rgba(85,255,85,0.09) 0%, transparent 35%),
+        linear-gradient(135deg, #22305f 0%, #1a2450 46%, #26355f 100%);
+      padding: clamp(24px,5vw,56px);
+    }
+
+    /* Corner coordinate markers */
+    .works-room::before {
+      content: "X:00 Y:00";
+      position: absolute;
+      top: 14px; left: 18px;
+      font-size: 0.68rem;
+      color: rgba(174,184,255,0.35);
+      letter-spacing: 2px;
+      z-index: 0;
+    }
+    .works-room::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pixel-accent) 0 18%, transparent 18% 80%, var(--pixel-green) 80%);
+      z-index: 0;
+    }
+
+    /* ── Board layout ── */
+    .works-header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 32px;
+    }
+    .works-header h1 {
+      margin: 6px 0 10px;
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      line-height: 0.92;
+      text-shadow: 5px 5px 0 var(--pixel-mid);
+    }
+    .works-header p {
+      max-width: 600px;
+      color: #aeb8ff;
+      font-size: 0.9rem;
+    }
+
+  </style>
 </head>
 <body class="subpage">
   <main class="page-shell immersive-page">
@@ -12,21 +75,87 @@
       <a href="../index.html#home">Home</a>
       <a href="projects.html">Works</a>
       <a href="about.html">About</a>
-      <a href="thoughts.html">Notes</a>
+      <a href="thoughts.html">Beyond</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <section class="page-scene works-page">
-      <p class="eyebrow">Works</p>
-      <h1>Selected Projects</h1>
-      <p class="page-lead">产品原型、AI Agent 工作流、本地应用和校园场景自动化。每个项目都围绕一个真实问题展开：如何把想法变成可运行、可检查、可继续迭代的系统。</p>
-      <div class="case-stack">
-        <article class="case-study node-big" id="website"><span class="case-mark">▣</span><div><h2>Personal Website System</h2><dl class="star-list"><dt>S</dt><dd>个人介绍网站不能像普通简历页，只列技能和项目会很难留下记忆点。</dd><dt>T</dt><dd>做一个外部访客能理解的作品入口，同时保留像素小世界、音乐、项目和笔记这些个人气质。</dd><dt>A</dt><dd>用纯 HTML/CSS/JS 搭建分层滚动、加载进入、小地图、剑形光标、项目卡带和独立页面；每轮根据反馈重写交互与文案。</dd><dt>R</dt><dd>目前保持 0 外部依赖、0 断链、5 个可访问页面、200+ DOM 节点量级，适合继续快速迭代和上线前压缩。</dd></dl></div></article>
-        <article class="case-study" id="ledger"><span class="case-mark">¥</span><div><h2>Ledger App</h2><dl class="star-list"><dt>S</dt><dd>日常记账如果输入麻烦，很容易坚持不下去；纯云端工具也不利于掌控自己的数据。</dd><dt>T</dt><dd>做一个本地优先的记账 App，先跑通收支、预算、统计和导出，再探索更自然的输入方式。</dd><dt>A</dt><dd>基于 Expo / React Native / SQLite 构建，完成账单增删改、预算进度、月度统计、CSV 导出，并加入语音/截图候选输入入口。</dd><dt>R</dt><dd>V0.1 已形成可运行 MVP；代码含 Vitest 测试、TypeScript typecheck、SQLite 数据层和多屏 UI，下一步聚焦语音/OCR 的准确率和确认流。</dd></dl></div></article>
-        <article class="case-study" id="orchestrator"><span class="case-mark">◎</span><div><h2>Hermes Orchestrator</h2><dl class="star-list"><dt>S</dt><dd>长任务交给一个 AI 容易丢上下文、误判完成状态，也很难复盘谁做了什么。</dd><dt>T</dt><dd>搭建一个多智能体工作台：Hermes 做主控和记录源，Codex/Claude/DeepSeek 分工执行，最终由 Hermes 验收。</dd><dt>A</dt><dd>设计任务记录、worker brief、Kanban/Dashboard、审批策略、Obsidian 记录和上下文 handoff，让执行、审查、记录分离。</dd><dt>R</dt><dd>减少重复解释上下文；把任务状态、输出和决策沉淀到 SQLite/Obsidian。目标是降低 token 浪费、减少长会话思考时间，并让失败点可追踪。</dd></dl></div></article>
-        <article class="case-study" id="wechat"><span class="case-mark">✉</span><div><h2>Campus WeChat Assistant</h2><dl class="star-list"><dt>S</dt><dd>校园业务咨询分散在微信小号里，容易漏回；重复问题多，但退款、投诉、金额承诺又不能随便自动处理。</dd><dt>T</dt><dd>设计一个自动接待助手：能分类消息、回复低风险重复问题、通知飞书，并在高风险场景交给人工。</dd><dt>A</dt><dd>规划卖卡、售后、被子、驾校、刷课等分类；设计模板回复、飞书通知格式、群发二次确认和风险边界。</dd><dt>R</dt><dd>设计/PoC 阶段已明确 V0.1 范围和高风险边界；FAQ、售后话术和语气样本会决定下一步实现质量。</dd></dl></div></article>
-        <article class="case-study" id="community"><span class="case-mark">AI</span><div><h2>Campus AI Community Docs</h2><dl class="star-list"><dt>S</dt><dd>很多同学想用 AI，但不知道从哪里开始，也容易把工具当成“直接给答案”的黑箱。</dd><dt>T</dt><dd>准备一个校园 AI 交流群和飞书入门文档，帮助同学理解工具、提示词、场景和风险边界。</dd><dt>A</dt><dd>规划工具介绍、Prompt 基础、学习资料整理、校园案例、群规则和常见问题答疑。</dd><dt>R</dt><dd>项目计划在下学期前拆解落地；目标是让新手能更快开始使用 AI，同时避免隐私泄露、代写和未经核验的输出。</dd></dl></div></article>
+
+    <div class="works-room">
+      <div class="works-header">
+        <p class="eyebrow">Works</p>
+        <h1>Selected Projects</h1>
+        <p>产品原型、AI Agent 工作流、本地应用和校园场景实验。每个项目都是从一个真实问题出发，把想法变成可运行的版本。</p>
       </div>
-    </section>
+
+      <section class="project-map" aria-label="作品地图">
+        <article class="project-hero" id="orchestrator">
+          <span class="map-kicker">Main Build · Multi-Agent System</span>
+          <h2>Hermes Orchestrator</h2>
+          <p>把一次性聊天改造成可追踪的协作流程：任务拆解、worker 分派、输出记录、审批和验收都进入同一条任务链。</p>
+          <div class="project-meta" aria-label="项目标签"><span>主控流程</span><span>SQLite 记录</span><span>Obsidian 记忆</span><span>1M context</span></div>
+          <dl class="project-detail">
+            <dt>S</dt><dd>复杂任务交给单个 AI 时，最容易丢上下文、丢责任边界、丢验收标准。</dd>
+            <dt>A</dt><dd>拆出 Hermes 主控、Codex 实现、Claude / DeepSeek 分析的协作位，并把失败点记录成可复盘事件。</dd>
+            <dt>R</dt><dd>从“聊天框写代码”推进到“可追踪的 AI 协作流程”。</dd>
+          </dl>
+        </article>
+
+        <div class="project-node-grid">
+          <article class="project-node node-ledger" id="ledger">
+            <span class="node-icon">¥</span>
+            <span class="node-state">V0.1 MVP</span>
+            <h2>Ledger App</h2>
+            <p>本地优先记账 App，覆盖收支、预算、统计、导出，并探索语音和截图输入。</p>
+            <div class="project-meta"><span>Expo</span><span>SQLite</span><span>Vitest</span></div>
+            <dl class="project-detail compact-detail">
+              <dt>S</dt><dd>记账需要轻量、离线、数据自己掌控。</dd>
+              <dt>R</dt><dd>核心逻辑有测试，数据完全本地存储。</dd>
+            </dl>
+          </article>
+
+          <article class="project-node node-website" id="website">
+            <span class="node-icon">▣</span>
+            <span class="node-state">Live Prototype</span>
+            <h2>Personal Website System</h2>
+            <p>0 外部依赖的作品站入口，用像素小世界呈现项目、笔记和 AI Builder 气质。</p>
+            <div class="project-meta"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <dl class="project-detail compact-detail">
+              <dt>A</dt><dd>分层滚动、卡带翻转、唱片交互、剑形光标。</dd>
+              <dt>R</dt><dd>5 个可访问页面，静态打开即可预览。</dd>
+            </dl>
+          </article>
+
+          <article class="project-node node-docs concept-node" id="doctools">
+            <span class="node-icon">✎</span>
+            <span class="node-state">Concept · 探索</span>
+            <h2>AI 文档工具探索</h2>
+            <p>面向策划案、实习报告等文档场景，探索“模板引导 + AI 润色”的产品方向。</p>
+            <div class="project-meta"><span>原型规划</span><span>AI Writing</span><span>DOCX</span></div>
+            <dl class="project-detail compact-detail">
+              <dt>T</dt><dd>验证模板比空白编辑器更容易开始。</dd>
+              <dt>R</dt><dd>当前定位为概念验证，不写成成熟上线项目。</dd>
+            </dl>
+          </article>
+
+          <article class="project-node node-wechat" id="wechat">
+            <span class="node-icon">✉</span>
+            <span class="node-state">PoC Boundary</span>
+            <h2>Campus WeChat Assistant</h2>
+            <p>围绕校园咨询、飞书通知、风险边界和人工接管设计的自动化助手。</p>
+            <div class="project-meta"><span>FAQ</span><span>飞书通知</span><span>人工接管</span></div>
+            <dl class="project-detail compact-detail">
+              <dt>S</dt><dd>微信小号咨询分散，重复问题多，高风险问题不能自动处理。</dd>
+              <dt>R</dt><dd>明确 V0.1 范围和风险边界。</dd>
+            </dl>
+          </article>
+        </div>
+
+        <aside class="project-side-quests" aria-label="支线经历">
+          <article id="sales"><strong>校园销售实验</strong><span>1 小时添加 8 个潜在客户微信，验证内容先行更容易建立对话。</span></article>
+          <article id="content"><strong>AI Builder 内容实验</strong><span>用内容账号记录 AI Agent 工作流实践，而不是停留在提示词教程。</span></article>
+          <article id="community"><strong>Campus AI Docs</strong><span>校园 AI 入门文档 + 交流群，帮助新手理解工具边界和使用方式。</span></article>
+        </aside>
+      </section>
+    </div>
 
   </main>
 </body>

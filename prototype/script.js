@@ -5,7 +5,6 @@
   const sections = Array.from(document.querySelectorAll('.scene'));
   const mapNodes = Array.from(document.querySelectorAll('.map-node'));
   const splash = document.getElementById('splash');
-  const cursor = document.getElementById('cursor-dot');
   let activeCassette = null;
   let splashTimer = null;
   let splashClosed = false;
@@ -25,10 +24,6 @@
         node.removeAttribute('aria-current');
       }
     });
-
-    if (cursor) {
-      cursor.className = 'cursor-dot visible cursor-' + id;
-    }
   }
 
   function markSplashReady() {
@@ -144,9 +139,6 @@
       return;
     }
     document.body.classList.add('pixel-cursor');
-    if (cursor) {
-      cursor.remove();
-    }
   }
 
   function initRecords() {
@@ -156,21 +148,54 @@
 
     records.forEach((record) => {
       record.addEventListener('click', () => {
+        const listenUrl = record.dataset.listenUrl;
         if (activeRecord && activeRecord !== record) {
           activeRecord.classList.remove('is-playing');
           activeRecord.setAttribute('aria-pressed', 'false');
         }
-        const shouldPlay = !record.classList.contains('is-playing');
-        record.classList.toggle('is-playing', shouldPlay);
-        record.setAttribute('aria-pressed', shouldPlay ? 'true' : 'false');
-        activeRecord = shouldPlay ? record : null;
-        if (nowPlaying) {
-          nowPlaying.textContent = shouldPlay
-            ? 'Now playing highlight: ' + record.dataset.song
-            : 'Pick a record';
+        record.classList.add('is-playing');
+        record.setAttribute('aria-pressed', 'true');
+        activeRecord = record;
+        if (listenUrl) {
+          if (nowPlaying) {
+            nowPlaying.textContent = '正在打开: ' + record.dataset.song + '。如果没有跳转，请使用备用链接: ';
+            const fallbackLink = document.createElement('a');
+            fallbackLink.href = listenUrl;
+            fallbackLink.target = '_blank';
+            fallbackLink.rel = 'noopener noreferrer';
+            fallbackLink.textContent = '打开';
+            nowPlaying.appendChild(fallbackLink);
+          }
+          window.open(listenUrl, '_blank', 'noopener,noreferrer');
+        } else if (nowPlaying) {
+          nowPlaying.textContent = '正在打开: ' + record.dataset.song;
         }
       }, { passive: true });
     });
+  }
+
+  function initStackScroll() {
+    if (reduceMotion || sections.length === 0) return;
+
+    // Assign z-index so later sections stack on top of earlier ones
+    sections.forEach((scene, i) => {
+      scene.style.setProperty('--stack-index', i + 1);
+    });
+
+    function updateStack() {
+      const vh = window.innerHeight;
+      sections.forEach((scene) => {
+        const rect = scene.getBoundingClientRect();
+        const h = scene.offsetHeight;
+        // progress 0→1: how far the scene has scrolled past its own top
+        const raw = -rect.top / Math.max(1, h - vh);
+        const progress = Math.max(0, Math.min(1, raw));
+        scene.style.setProperty('--stack-progress', progress.toFixed(3));
+      });
+    }
+
+    window.addEventListener('scroll', updateStack, { passive: true });
+    updateStack();
   }
 
   initSplash();
@@ -178,4 +203,5 @@
   initCassettes();
   initCursor();
   initRecords();
+  initStackScroll();
 })();

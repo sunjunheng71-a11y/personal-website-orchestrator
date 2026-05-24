@@ -10,3 +10,18 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Vite / Vercel local artifacts
+node_modules/
+dist/
+.vercel/
+deploy/
+
+# Local agent/runtime metadata
+.codex/
+
+# Local-only backups and heavy originals
+prototype/assets/images/photos_original/
+prototype_backup*/
+screenshots/
+screenshots_home.png

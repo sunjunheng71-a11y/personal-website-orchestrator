@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sun Junheng — AI Agent Builder</title>
+  <title>sunjulian — AI Agent Builder</title>
+  <meta name="description" content="sunjulian 的像素风个人作品站，展示 AI Agent 工作流、本地优先应用、项目案例和屏幕之外的观察。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="sunjulian — AI Agent Builder">
+  <meta property="og:description" content="像素风个人作品站，展示 AI Agent 工作流、本地优先应用、项目案例和个人观察。">
+  <meta property="og:image" content="assets/images/bg-page-home.png">
+  <link rel="icon" href="assets/images/avatar-character.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,28 +33,36 @@
     <button class="map-node" type="button" data-target="contact" aria-label="联系"><span>联</span></button>
   </nav>
 
-  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
-
   <main class="stack-stage" aria-label="作品世界分层滚动场景">
     <section id="home" class="scene home-scene" data-cursor="home">
       <div class="room room-studio">
-        <div class="pixel-window" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="pixel-shelf" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="desk">
-          <div class="pixel-screen" aria-hidden="true"><span>BUILD LOG</span><span>AGENTS</span></div>
-          <div class="pixel-mug" aria-hidden="true"></div>
+        <div class="agent-console" aria-hidden="true">
+          <div class="console-top"><span>AGENT STATUS</span><i></i><i></i><i></i></div>
+          <div class="agent-list">
+            <span><b>01</b> Codex build</span>
+            <span><b>02</b> Local apps</span>
+            <span><b>03</b> Review gates</span>
+          </div>
+          <div class="console-log"><span>tasks synced</span><span>human check on</span></div>
+        </div>
+        <div class="build-board" aria-hidden="true">
+          <span>BUILD QUEUE</span>
+          <i>Hermes</i>
+          <i>Ledger</i>
+          <i>Website</i>
         </div>
         <div class="hero-copy">
           <div class="pixel-avatar large" aria-hidden="true"></div>
+          <div class="avatar-platform" aria-hidden="true"><span></span><span></span><span></span></div>
           <p class="eyebrow">AI Agent Builder</p>
-          <h1>Sun Junheng</h1>
+          <h1>sunjulian</h1>
           <p class="tagline">用 AI Agent、Vibe Coding 和本地工具，搭建能被持续使用的个人软件系统。</p>
           <p class="tiny-line">Agent Workflow · Local-first Apps · Pixel Interface</p>
           <div class="action-row portal-row" aria-label="页面入口">
-            <a class="world-portal" href="pages/projects.html"><span class="portal-icon">▣</span><strong>Works</strong><em>项目与系统</em></a>
-            <a class="world-portal" href="pages/about.html"><span class="portal-icon">◇</span><strong>About</strong><em>方向与方法</em></a>
-            <a class="world-portal" href="pages/thoughts.html"><span class="portal-icon">✦</span><strong>Notes</strong><em>笔记与构思</em></a>
-            <a class="world-portal" href="pages/contact.html"><span class="portal-icon">✉</span><strong>Contact</strong><em>交流与反馈</em></a>
+            <a class="world-portal portal-object portal-works" href="pages/projects.html"><span class="portal-icon">▣</span><strong>作品柜</strong><em>Works · 项目系统</em></a>
+            <a class="world-portal portal-object portal-about" href="pages/about.html"><span class="portal-icon">◇</span><strong>档案门</strong><em>About · 方向方法</em></a>
+            <a class="world-portal portal-object portal-beyond" href="pages/thoughts.html"><span class="portal-icon">✦</span><strong>照片窗</strong><em>Beyond · 屏幕之外</em></a>
+            <a class="world-portal portal-object portal-contact" href="pages/contact.html"><span class="portal-icon">✉</span><strong>信号塔</strong><em>Contact · 交流反馈</em></a>
           </div>
         </div>
         <div class="scroll-cue" aria-hidden="true"></div>
@@ -57,15 +71,13 @@
 
     <section id="about" class="scene about-scene" data-cursor="about">
       <div class="room room-archive">
-        <div class="archive-shelves" aria-hidden="true"></div>
         <article class="info-panel">
           <div class="pixel-avatar" aria-hidden="true"></div>
           <div>
             <p class="eyebrow">About</p>
-            <h2>方向与方法</h2>
-            <p>大学生，关注 AI Agent、产品原型、个人知识系统和本地优先应用。实践方式偏向快速构建：先把想法变成能跑的版本，再通过使用、记录和复盘继续打磨。</p>
-            <p>长期主题是“可控的 AI 协作”：任务能拆解，过程能追踪，结果能检查，关键节点保留人的判断。</p>
-            <p>兴趣里也有音乐和像素视觉：喜欢把页面做成可以探索的小场景，而不是只有项目列表。</p>
+            <h2>sunjulian · 孙俊恒</h2>
+            <p>大学生，正在用 AI Agent、Vibe Coding 和本地工具搭建可以持续使用的个人软件系统。做事偏向先把想法变成能跑的版本，再通过使用、失败和记录继续推进。</p>
+            <p>长期关注：怎样让 AI 从聊天窗口变成可靠的协作层——能执行，能被检查，关键节点由人决定。</p>
             <div class="badge-row" aria-label="关注领域"><span>AI Agent</span><span>Vibe Coding</span><span>React Native</span><span>Music</span><span>Pixel UI</span></div>
             <p><a class="inline-page-link" href="pages/about.html">阅读完整档案 &gt;</a></p>
           </div>
@@ -75,16 +87,17 @@
 
     <section id="projects" class="scene projects-scene" data-cursor="projects">
       <div class="room room-shelf">
-        <div class="section-heading">
+        <div class="section-heading works-heading">
           <p class="eyebrow">Works</p>
           <h2>Selected Works</h2>
           <p>几个正在推进的项目：从个人作品站、本地记账 App，到多智能体工作台和校园场景自动化。</p>
+          <div class="works-signal-strip" aria-hidden="true"><span>Main Build</span><span>Local-first</span><span>Prototype</span></div>
         </div>
         <div class="cassette-grid" aria-label="作品卡带">
-          <article class="cassette" tabindex="0" role="button" aria-pressed="false"><div class="cassette-inner"><div class="cassette-face cassette-front"><span class="cassette-notch"></span><span class="cassette-label"><strong>Personal Website</strong><em>像素小世界作品站</em></span><span class="cassette-reels"><i></i><i></i></span></div><div class="cassette-face cassette-back"><strong>Personal Website</strong><p>一个以像素小世界和分层滚动构建的作品入口，用来展示项目、笔记和 AI 工作流。</p><span class="tech-line">HTML / CSS / JS</span><a href="pages/projects.html#website">查看作品</a></div></div></article>
-          <article class="cassette" tabindex="0" role="button" aria-pressed="false"><div class="cassette-inner"><div class="cassette-face cassette-front"><span class="cassette-notch"></span><span class="cassette-label"><strong>Ledger App</strong><em>本地优先记账</em></span><span class="cassette-reels"><i></i><i></i></span></div><div class="cassette-face cassette-back"><strong>Ledger App</strong><p>Expo / React Native / SQLite 记账 App，覆盖收支、预算、统计、CSV 与自然输入探索。</p><span class="tech-line">Expo / SQLite</span><a href="pages/projects.html#ledger">查看作品</a></div></div></article>
-          <article class="cassette" tabindex="0" role="button" aria-pressed="false"><div class="cassette-inner"><div class="cassette-face cassette-front"><span class="cassette-notch"></span><span class="cassette-label"><strong>Hermes Orchestrator</strong><em>多智能体工作台</em></span><span class="cassette-reels"><i></i><i></i></span></div><div class="cassette-face cassette-back"><strong>Hermes Orchestrator</strong><p>把 Hermes、Codex、Claude、DeepSeek 和 Obsidian 组织成可记录、可审批、可验收的协作流程。</p><span class="tech-line">Agents / Kanban</span><a href="pages/projects.html#orchestrator">查看作品</a></div></div></article>
-          <article class="cassette" tabindex="0" role="button" aria-pressed="false"><div class="cassette-inner"><div class="cassette-face cassette-front"><span class="cassette-notch"></span><span class="cassette-label"><strong>Campus Assistant</strong><em>校园咨询自动化</em></span><span class="cassette-reels"><i></i><i></i></span></div><div class="cassette-face cassette-back"><strong>Campus Assistant</strong><p>围绕微信咨询、飞书通知、风险边界和人工接管设计的校园场景助手。</p><span class="tech-line">PoC / Workflow</span><a href="pages/projects.html#wechat">查看作品</a></div></div></article>
+          <article class="cassette featured-cassette" tabindex="0" role="button" aria-pressed="false"><div class="cassette-inner"><div class="cassette-face cassette-front"><span class="cassette-notch"></span><span class="cassette-status">主线系统</span><span class="cassette-label"><strong>Hermes Orchestrator</strong><em>多智能体工作台</em></span><span class="cassette-reels"><i></i><i></i></span></div><div class="cassette-face cassette-back"><strong>Hermes Orchestrator</strong><p>把任务拆解、worker 分派、上下文恢复和验收记录串成可追踪的 AI 协作流程。</p><span class="tech-line">Agents / SQLite / Obsidian</span><a href="pages/projects.html#orchestrator">查看作品</a></div></div></article>
+          <article class="cassette" tabindex="0" role="button" aria-pressed="false"><div class="cassette-inner"><div class="cassette-face cassette-front"><span class="cassette-notch"></span><span class="cassette-status">作品入口</span><span class="cassette-label"><strong>Personal Website</strong><em>像素小世界作品站</em></span><span class="cassette-reels"><i></i><i></i></span></div><div class="cassette-face cassette-back"><strong>Personal Website</strong><p>一个以像素小世界和分层滚动构建的作品入口，用来展示项目、笔记和 AI 工作流。</p><span class="tech-line">HTML / CSS / JS</span><a href="pages/projects.html#website">查看作品</a></div></div></article>
+          <article class="cassette" tabindex="0" role="button" aria-pressed="false"><div class="cassette-inner"><div class="cassette-face cassette-front"><span class="cassette-notch"></span><span class="cassette-status">本地应用</span><span class="cassette-label"><strong>Ledger App</strong><em>本地优先记账</em></span><span class="cassette-reels"><i></i><i></i></span></div><div class="cassette-face cassette-back"><strong>Ledger App</strong><p>Expo / React Native / SQLite 记账 App，覆盖收支、预算、统计、CSV 与自然输入探索。</p><span class="tech-line">Expo / SQLite</span><a href="pages/projects.html#ledger">查看作品</a></div></div></article>
+          <article class="cassette" tabindex="0" role="button" aria-pressed="false"><div class="cassette-inner"><div class="cassette-face cassette-front"><span class="cassette-notch"></span><span class="cassette-status">场景 PoC</span><span class="cassette-label"><strong>Campus Assistant</strong><em>校园咨询自动化</em></span><span class="cassette-reels"><i></i><i></i></span></div><div class="cassette-face cassette-back"><strong>Campus Assistant</strong><p>围绕微信咨询、飞书通知、风险边界和人工接管设计的校园场景助手。</p><span class="tech-line">PoC / Workflow</span><a href="pages/projects.html#wechat">查看作品</a></div></div></article>
         </div>
       </div>
     </section>
@@ -92,26 +105,48 @@
     <section id="thoughts" class="scene thoughts-scene" data-cursor="thoughts">
       <div class="room cork-room">
         <div class="section-heading">
-          <p class="eyebrow">Notes</p>
-          <h2>Build Notes</h2>
-          <p>关于系统、界面、AI 协作和校园自动化的短笔记。记录问题、取舍和搭建过程。</p>
+          <p class="eyebrow">Beyond the Screen</p>
+          <h2>屏幕之外</h2>
+          <p>旅行、城市、篮球、健身。灵感不只来自屏幕，也来自真实世界里的观察和经历。</p>
         </div>
         <div class="note-grid">
-          <article class="note-card"><span class="pin"></span><time datetime="2026-05-23">2026.05</time><h3>保持小而清晰的系统</h3><p>工具越多，越需要边界。小系统的价值在于每一步都有清楚的职责和反馈。</p><a href="pages/thoughts.html#systems">阅读 &gt;</a></article>
-          <article class="note-card tilt-right"><span class="pin"></span><time datetime="2026-05-23">2026.05</time><h3>把智能体当队友</h3><p>AI Agent 更适合被放进明确角色和流程里：输入、输出、验收和交接都要清楚。</p><a href="pages/thoughts.html#agents">阅读 &gt;</a></article>
-          <article class="note-card tilt-left"><span class="pin"></span><time datetime="2026-05-23">2026.05</time><h3>有记忆的界面</h3><p>网站不只展示结果，也能展示一个人长期关注的问题、项目轨迹和工作方式。</p><a href="pages/thoughts.html#memory-ui">阅读 &gt;</a></article>
+          <div class="note-item note-city">
+            <img class="note-sticker note-sticker-city" src="assets/images/beyond-city-cutout.png" alt="" aria-hidden="true">
+            <article class="note-card">
+              <span class="pin"></span>
+              <h3>City Observation</h3>
+              <p>重庆的夜景、北京的建筑、长城的山脊。城市是最真实的复杂系统。</p>
+              <a href="pages/thoughts.html">查看 &gt;</a>
+            </article>
+          </div>
+          <div class="note-item note-travel tilt-right">
+            <img class="note-sticker note-sticker-travel" src="assets/images/beyond-travel-cutout.png" alt="" aria-hidden="true">
+            <article class="note-card">
+              <span class="pin"></span>
+              <h3>Travel Notes</h3>
+              <p>换一个地方，思路会变。旅行是最低成本的视角切换。</p>
+              <a href="pages/thoughts.html">查看 &gt;</a>
+            </article>
+          </div>
+          <div class="note-item note-fitness tilt-left">
+            <img class="note-sticker note-sticker-fitness" src="assets/images/beyond-fitness-cutout.png" alt="" aria-hidden="true">
+            <article class="note-card">
+              <span class="pin"></span>
+              <h3>Basketball &amp; Fitness</h3>
+              <p>训练、反馈、调整。和做项目一样，运动让我保持执行力。</p>
+              <a href="pages/thoughts.html">查看 &gt;</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="contact" class="scene contact-scene" data-cursor="contact">
       <div class="room outdoor-room">
-        <div class="pixel-cloud cloud-one" aria-hidden="true"></div><div class="pixel-cloud cloud-two" aria-hidden="true"></div>
-        <div class="mailbox" aria-hidden="true"><span class="mailbox-flag"></span></div>
         <div class="contact-copy"><p class="eyebrow">Contact</p><h2>联系</h2><p>欢迎交流 AI Agent 工作流、产品原型、本地工具、个人网站和校园 AI 应用。</p><div class="social-row" aria-label="联系链接"><a href="pages/projects.html" aria-label="作品页面">作品</a><a href="pages/contact.html" aria-label="联系页面">联系</a><a href="pages/thoughts.html" aria-label="笔记页面">笔记</a><a href="pages/about.html" aria-label="关于页面">关于</a></div></div>
       </div>
     </section>
   </main>
-  <script src="script.js" defer></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
